@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rayan's 15th Birthday Game 🎉</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(135deg, #1a1a2e, #16213e);
+        color: white;
+        text-align: center;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 15px;
+    }
+
+    h1 {
+        font-size: 2.2rem;
+        margin-bottom: 5px;
+    }
+
+    h2 {
+        font-weight: normal;
+        font-size: 1.1rem;
+        opacity: 0.9;
+    }
+
+    .card {
+        background: rgba(255,255,255,0.08);
+        border-radius: 16px;
+        padding: 20px;
+        margin-top: 20px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    }
+
+    .cake {
+        font-size: 5rem;
+        cursor: pointer;
+        transition: transform 0.1s;
+        filter: drop-shadow(0 0 15px gold);
+    }
+
+    .cake:active {
+        transform: scale(0.9);
+    }
+
+    .stats {
+        margin-top: 15px;
+        font-size: 1.1rem;
+    }
+
+    button {
+        margin-top: 15px;
+        padding: 12px 20px;
+        font-size: 1rem;
+        border: none;
+        border-radius: 12px;
+        background: gold;
+        color: #000;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+    button:hover {
+        transform: scale(1.05);
+    }
+
+    .hidden {
+        display: none;
+    }
+
+    footer {
+        margin-top: 30px;
+        font-size: 0.8rem;
+        opacity: 0.7;
+    }
+</style>
+</head>
+
+<body>
+
+<h1>🎉 Happy 15th Birthday Rayan! 🎉</h1>
+<h2>Tap the cake • Level up • Unlock surprises</h2>
+
+<div class="card">
+    <div id="cake" class="cake">🎂</div>
+
+    <div class="stats">
+        <p>🎈 Birthday Points: <span id="points">0</span></p>
+        <p>⭐ Level: <span id="level">1</span></p>
+    </div>
+
+    <button id="challengeBtn" class="hidden">🎯 Birthday Challenge</button>
+</div>
+
+<div id="challenge" class="card hidden">
+    <h2>🎯 Birthday Challenge</h2>
+    <p id="challengeText"></p>
+    <button onclick="completeChallenge()">Complete</button>
+</div>
+
+<footer>
+    Made just for Rayan ❤️
+</footer>
+
+<script>
+    let points = 0;
+    let level = 1;
+
+    const cake = document.getElementById("cake");
+    const pointsText = document.getElementById("points");
+    const levelText = document.getElementById("level");
+    const challengeBtn = document.getElementById("challengeBtn");
+    const challengeBox = document.getElementById("challenge");
+    const challengeText = document.getElementById("challengeText");
+
+    const challenges = [
+        "Send a thank-you message to someone you appreciate 💌",
+        "Smile right now 😄",
+        "Make a wish for your future 🌟",
+        "Promise to enjoy being 15 🔥",
+        "Laugh at something today 😂"
+    ];
+
+    cake.addEventListener("click", () => {
+        points++;
+        pointsText.textContent = points;
+
+        if (points % 15 === 0) {
+            level++;
+            levelText.textContent = level;
+            challengeBtn.classList.remove("hidden");
+        }
+    });
+
+    challengeBtn.addEventListener("click", () => {
+        const randomChallenge = challenges[Math.floor(Math.random() * challenges.length)];
+        challengeText.textContent = randomChallenge;
+        challengeBox.classList.remove("hidden");
+        challengeBtn.classList.add("hidden");
+    });
+
+    function completeChallenge() {
+        points += 10;
+        pointsText.textContent = points;
+        challengeBox.classList.add("hidden");
+        alert("🎉 Challenge completed! Bonus points unlocked!");
+    }
+</script>
+
+</body>
+</html>
